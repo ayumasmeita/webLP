@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Survey Kepuasan Pelayanan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <img src="Logo-kemen.png" alt="Logo Lapas">
+        <h2>Survey Kepuasan Pelayanan</h2>
+        <p>Lembaga Pemasyarakatan Kelas IIA Kerobokan</p>
+    </div>
+
+    <form id="surveyForm">
+        <!-- NAMA (WAJIB) -->
+        <div class="form-group">
+            <label>Nama</label>
+            <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+        </div>
+
+        <!-- JENIS LAYANAN (WAJIB) -->
+        <div class="form-group">
+            <label>Jenis Layanan</label>
+            <select id="layanan" required>
+                <option value="">Pilih jenis layanan</option>
+                <option>Kunjungan WBP</option>
+                <option>Penitipan Barang</option>
+                <option>Informasi Pelayanan</option>
+                <option>Layanan Lainnya</option>
+            </select>
+        </div>
+
+        <!-- PENILAIAN (WAJIB) -->
+        <div class="form-group">
+            <label>Penilaian Pelayanan</label>
+
+            <label class="rating-row">
+                <span>Sangat Puas</span>
+                <input type="radio" name="rating" required>
+            </label>
+
+            <label class="rating-row">
+                <span>Puas</span>
+                <input type="radio" name="rating">
+            </label>
+
+            <label class="rating-row">
+                <span>Cukup</span>
+                <input type="radio" name="rating">
+            </label>
+
+            <label class="rating-row">
+                <span>Kurang Puas</span>
+                <input type="radio" name="rating">
+            </label>
+
+        
+        </div>
+
+        <!-- SARAN (WAJIB) -->
+        <div class="form-group">
+            <label>Saran & Masukan</label>
+            <textarea id="saran" placeholder="Tuliskan saran atau masukan Anda..." required></textarea>
+        </div>
+
+        <button type="submit">Kirim Survey</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("surveyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value.trim();
+    const layanan = document.getElementById("layanan").value;
+    const rating = document.querySelector('input[name="rating"]:checked');
+    const saran = document.getElementById("saran").value.trim();
+
+    if (!nama || !layanan || !rating || !saran) {
+        alert("Semua kolom wajib diisi sebelum mengirim survey.");
+        return;
+    }
+
+    window.location.href = "thanks.html";
+});
+</script>
+
+</body>
+</html>
